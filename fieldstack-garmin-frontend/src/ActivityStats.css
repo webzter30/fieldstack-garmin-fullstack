@@ -1,0 +1,76 @@
+/* General container styling */
+.activity-stats-container {
+    max-width: 800px;
+    margin: 0 auto; /* Center the container */
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Section styling */
+  .activity-section {
+    margin-bottom: 30px;
+  }
+  
+  .activity-section h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+    color: #333;
+    text-align: center; /* Align titles to the center */
+  }
+  
+  /* Stats container */
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .stat-item {
+    flex: 1 1 calc(50% - 10px); /* Adjust width to fit two items per row */
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-size: 1em;
+    color: #555;
+  }
+  
+  /* List styling */
+  .activity-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .activity-list li {
+    background-color: #fff;
+    margin-bottom: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .activity-list li strong {
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* Highlight titles */
+  h4 {
+    color: #007BFF;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    text-align: center; /* Align sub-titles */
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    .stat-item {
+      flex: 1 1 100%; /* Full width for smaller screens */
+    }
+  }
+  

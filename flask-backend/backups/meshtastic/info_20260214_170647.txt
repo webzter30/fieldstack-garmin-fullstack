@@ -1,0 +1,502 @@
+Connected to radio
+
+Owner: blackgrey (BLGR)
+My info: { "myNodeNum": 1136082360, "rebootCount": 150, "minAppVersion": 30200, "deviceId": "DAosz59UobdUfxBQ1+Pl3Q==", "pioEnv": "heltec-v3" }
+Metadata: { "firmwareVersion": "2.5.20.4c97351", "deviceStateVersion": 23, "canShutdown": true, "hasWifi": true, "hasBluetooth": true, "positionFlags": 811, "hwModel": "HELTEC_V3", "hasPKC": true, "excludedModules": 1280, "hasEthernet": false, "role": "CLIENT", "hasRemoteHardware": false }
+
+Nodes in mesh: {
+  "!43b73db8": {
+    "num": 1136082360,
+    "user": {
+      "id": "!43b73db8",
+      "longName": "blackgrey",
+      "shortName": "BLGR",
+      "macaddr": "48:ca:43:b7:3d:b8",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "LNvm6qzO/j4NmcNp6UnRO/IK7Xw2ff5k0ASC4qS0VnU="
+    },
+    "position": {
+      "latitudeI": 457146493,
+      "longitudeI": -1224804441,
+      "altitude": 140,
+      "time": 1766822635,
+      "locationSource": "LOC_INTERNAL",
+      "latitude": 45.7146493,
+      "longitude": -122.4804441
+    },
+    "snr": 6.0,
+    "lastHeard": 1766822635,
+    "deviceMetrics": {
+      "batteryLevel": 85,
+      "voltage": 4.02,
+      "channelUtilization": 4.2166667,
+      "airUtilTx": 3.624,
+      "uptimeSeconds": 5083757
+    },
+    "isFavorite": true
+  },
+  "!334706e8": {
+    "num": 860292840,
+    "user": {
+      "id": "!334706e8",
+      "longName": "webzter3O",
+      "shortName": "webz",
+      "macaddr": "64:e8:33:47:06:e8",
+      "hwModel": "T_DECK",
+      "publicKey": "eBIJ5H4To/W2HxmHcnjzHH0bnicofM3/Wxlw1neht3s="
+    },
+    "snr": 7.5,
+    "lastHeard": 1740186372,
+    "deviceMetrics": {
+      "batteryLevel": 101,
+      "voltage": 4.866,
+      "channelUtilization": 12.49,
+      "airUtilTx": 0.026444444,
+      "uptimeSeconds": 52
+    },
+    "hopsAway": 0
+  },
+  "!25056ccc": {
+    "num": 621112524,
+    "user": {
+      "id": "!25056ccc",
+      "longName": "TACOT",
+      "shortName": "TACO",
+      "macaddr": "58:bf:25:05:6c:cc",
+      "hwModel": "TBEAM",
+      "publicKey": "uldt2Pjr4XyUkjhiBtR7FaskyZFStf6mDMM9fnTskHY="
+    },
+    "position": {
+      "latitudeI": 457147971,
+      "longitudeI": -1224804700,
+      "altitude": 137,
+      "time": 1742944482,
+      "locationSource": "LOC_INTERNAL",
+      "latitude": 45.7147971,
+      "longitude": -122.48047
+    },
+    "snr": 6.75,
+    "lastHeard": 1742944482,
+    "deviceMetrics": {
+      "batteryLevel": 101,
+      "voltage": -0.001,
+      "channelUtilization": 17.865,
+      "airUtilTx": 6.418611,
+      "uptimeSeconds": 4427
+    },
+    "hopsAway": 0
+  },
+  "!433ad94c": {
+    "num": 1127930188,
+    "user": {
+      "id": "!433ad94c",
+      "longName": "NoScreen",
+      "shortName": "NoSc",
+      "macaddr": "48:ca:43:3a:d9:4c",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "AQ4D0MQ52MY1T4g6VyFolDm0QKFNp6SZXR9ACmu3U0c="
+    },
+    "snr": 5.5,
+    "lastHeard": 1766820749,
+    "deviceMetrics": {
+      "batteryLevel": 96,
+      "voltage": 4.14,
+      "channelUtilization": 19.093332,
+      "airUtilTx": 0.077083334,
+      "uptimeSeconds": 5081928
+    },
+    "hopsAway": 0
+  },
+  "!433d14d0": {
+    "num": 1128076496,
+    "user": {
+      "id": "!433d14d0",
+      "longName": "Meshtastic 14d0",
+      "shortName": "14d0",
+      "macaddr": "48:ca:43:3d:14:d0",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "AxWRncfTsD4yBVVNH/IXTa2JTchGBXuxkdeuaLACvXU="
+    },
+    "position": {
+      "latitudeI": 457144200,
+      "longitudeI": -1224803068,
+      "altitude": 180,
+      "time": 1771014507,
+      "locationSource": "LOC_INTERNAL",
+      "latitude": 45.71442,
+      "longitude": -122.4803068
+    },
+    "snr": 5.75,
+    "lastHeard": 1766747627,
+    "deviceMetrics": {
+      "batteryLevel": 5,
+      "voltage": 3.213,
+      "channelUtilization": 16.543333,
+      "airUtilTx": 0.084138885,
+      "uptimeSeconds": 46
+    },
+    "hopsAway": 0
+  },
+  "!433d115c": {
+    "num": 1128075612,
+    "user": {
+      "id": "!433d115c",
+      "longName": "Meshtastic 115c",
+      "shortName": "115c",
+      "macaddr": "48:ca:43:3d:11:5c",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "mhbVaAe0f8AavrT3994WDU0OZeApRX/gA0+zXN0RsVI="
+    },
+    "position": {
+      "latitudeI": 457146958,
+      "longitudeI": -1224803485,
+      "altitude": 173,
+      "time": 1766448043,
+      "locationSource": "LOC_INTERNAL",
+      "latitude": 45.7146958,
+      "longitude": -122.4803485
+    },
+    "snr": 6.5,
+    "lastHeard": 1766469028,
+    "deviceMetrics": {
+      "batteryLevel": 101,
+      "voltage": 4.754,
+      "channelUtilization": 14.615,
+      "airUtilTx": 3.0582778,
+      "uptimeSeconds": 435213
+    },
+    "hopsAway": 0
+  },
+  "!25056e80": {
+    "num": 621112960,
+    "user": {
+      "id": "!25056e80",
+      "longName": "TACO2",
+      "shortName": "TOC2",
+      "macaddr": "58:bf:25:05:6e:80",
+      "hwModel": "TBEAM",
+      "publicKey": "HdmwUE+fjP+XuBQStKlzWvEtyLjaf3UfhSwEfhGoF1c="
+    },
+    "position": {
+      "latitudeI": 457148881,
+      "longitudeI": -1224807195,
+      "altitude": 132,
+      "time": 1767336239,
+      "locationSource": "LOC_INTERNAL",
+      "latitude": 45.7148881,
+      "longitude": -122.4807195
+    },
+    "snr": 5.5,
+    "lastHeard": 1767336238,
+    "deviceMetrics": {
+      "batteryLevel": 1,
+      "voltage": 3.06,
+      "channelUtilization": 19.300001,
+      "airUtilTx": 7.2433615,
+      "uptimeSeconds": 7962511
+    },
+    "hopsAway": 0
+  },
+  "!433d14c0": {
+    "num": 1128076480,
+    "user": {
+      "id": "!433d14c0",
+      "longName": "SerM",
+      "shortName": "SerM",
+      "macaddr": "48:ca:43:3d:14:c0",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "2Yv3rr0zmtzPuTZ5FPBsj+YJuVKCVPLgStgqd4+Fwh0="
+    },
+    "snr": 5.25,
+    "lastHeard": 1766821158,
+    "deviceMetrics": {
+      "batteryLevel": 98,
+      "voltage": 4.168,
+      "channelUtilization": 7.851667,
+      "airUtilTx": 2.9734445,
+      "uptimeSeconds": 160378
+    },
+    "hopsAway": 0
+  },
+  "!54238166": {
+    "num": 1411613030,
+    "user": {
+      "id": "!54238166",
+      "longName": "WIZMAN",
+      "shortName": "WIZM",
+      "macaddr": "d1:ae:54:23:81:66",
+      "hwModel": "RAK4631",
+      "publicKey": "olvSRNjZ2UoilZqnhhGlBrQwjcPTrrMdVK5EtMc0GEI="
+    },
+    "snr": 6.25,
+    "lastHeard": 1742976485,
+    "deviceMetrics": {
+      "batteryLevel": 101,
+      "voltage": 4.172,
+      "channelUtilization": 17.405,
+      "airUtilTx": 4.861639,
+      "uptimeSeconds": 13025
+    },
+    "hopsAway": 0
+  },
+  "!433e2c60": {
+    "num": 1128148064,
+    "user": {
+      "id": "!433e2c60",
+      "longName": "Meshtastic 2c60",
+      "shortName": "2c60",
+      "macaddr": "48:ca:43:3e:2c:60",
+      "hwModel": "HELTEC_V3",
+      "publicKey": "saS1XeVzgBcUVOGO2q2oH0tUFkxUuUax8QVMc4rBgkc="
+    }
+  }
+}
+
+Preferences: {
+  "device": {
+    "nodeInfoBroadcastSecs": 10800,
+    "role": "CLIENT",
+    "serialEnabled": false,
+    "buttonGpio": 0,
+    "buzzerGpio": 0,
+    "rebroadcastMode": "ALL",
+    "doubleTapAsButtonPress": false,
+    "isManaged": false,
+    "disableTripleClick": false,
+    "tzdef": "",
+    "ledHeartbeatDisabled": false
+  },
+  "position": {
+    "positionBroadcastSecs": 30,
+    "gpsUpdateInterval": 120,
+    "positionFlags": 811,
+    "rxGpio": 46,
+    "txGpio": 45,
+    "broadcastSmartMinimumDistance": 100,
+    "broadcastSmartMinimumIntervalSecs": 30,
+    "gpsMode": "ENABLED",
+    "positionBroadcastSmartEnabled": false,
+    "fixedPosition": false,
+    "gpsEnabled": false,
+    "gpsAttemptTime": 0,
+    "gpsEnGpio": 0
+  },
+  "power": {
+    "waitBluetoothSecs": 900,
+    "sdsSecs": 4294967295,
+    "lsSecs": 300,
+    "minWakeSecs": 900,
+    "isPowerSaving": false,
+    "onBatteryShutdownAfterSecs": 0,
+    "adcMultiplierOverride": 0.0,
+    "deviceBatteryInaAddress": 0,
+    "powermonEnables": "0"
+  },
+  "network": {
+    "wifiSsid": "AXI_5G",
+    "wifiPsk": "Thirty+one=33",
+    "ntpServer": "meshtastic.pool.ntp.org",
+    "ipv4Config": {
+      "ip": 0,
+      "gateway": 0,
+      "subnet": 0,
+      "dns": 0
+    },
+    "wifiEnabled": false,
+    "ethEnabled": false,
+    "addressMode": "DHCP",
+    "rsyslogServer": "",
+    "enabledProtocols": 0
+  },
+  "display": {
+    "screenOnSecs": 6900000,
+    "headingBold": true,
+    "gpsFormat": "DEC",
+    "autoScreenCarouselSecs": 0,
+    "compassNorthTop": false,
+    "flipScreen": false,
+    "units": "METRIC",
+    "oled": "OLED_AUTO",
+    "displaymode": "DEFAULT",
+    "wakeOnTapOrMotion": false,
+    "compassOrientation": "DEGREES_0",
+    "use12hClock": false
+  },
+  "lora": {
+    "usePreset": true,
+    "region": "US",
+    "hopLimit": 3,
+    "txEnabled": true,
+    "txPower": 30,
+    "channelNum": 20,
+    "sx126xRxBoostedGain": true,
+    "modemPreset": "LONG_FAST",
+    "bandwidth": 0,
+    "spreadFactor": 0,
+    "codingRate": 0,
+    "frequencyOffset": 0.0,
+    "overrideDutyCycle": false,
+    "overrideFrequency": 0.0,
+    "paFanDisabled": false,
+    "ignoreIncoming": [],
+    "ignoreMqtt": false,
+    "configOkToMqtt": false
+  },
+  "bluetooth": {
+    "enabled": true,
+    "fixedPin": 123456,
+    "mode": "RANDOM_PIN"
+  },
+  "security": {
+    "publicKey": "LNvm6qzO/j4NmcNp6UnRO/IK7Xw2ff5k0ASC4qS0VnU=",
+    "privateKey": "cIUDNPbPOSaR3s9AEwdUxNcdLszH3nCagcmK7zrat2w=",
+    "serialEnabled": true,
+    "adminKey": [],
+    "isManaged": false,
+    "debugLogApiEnabled": false,
+    "adminChannelEnabled": false
+  },
+  "version": 0
+}
+
+Module preferences: {
+  "mqtt": {
+    "enabled": true,
+    "address": "192.168.0.123",
+    "jsonEnabled": true,
+    "root": "car",
+    "mapReportSettings": {
+      "publishIntervalSecs": 0,
+      "positionPrecision": 0
+    },
+    "username": "",
+    "password": "",
+    "encryptionEnabled": false,
+    "tlsEnabled": false,
+    "proxyToClientEnabled": false,
+    "mapReportingEnabled": false
+  },
+  "serial": {
+    "enabled": true,
+    "echo": false,
+    "rxd": 0,
+    "txd": 0,
+    "baud": "BAUD_DEFAULT",
+    "timeout": 0,
+    "mode": "DEFAULT",
+    "overrideConsoleSerialPort": false
+  },
+  "externalNotification": {
+    "enabled": false,
+    "outputMs": 0,
+    "output": 0,
+    "outputVibra": 0,
+    "outputBuzzer": 0,
+    "active": false,
+    "alertMessage": false,
+    "alertMessageVibra": false,
+    "alertMessageBuzzer": false,
+    "alertBell": false,
+    "alertBellVibra": false,
+    "alertBellBuzzer": false,
+    "usePwm": false,
+    "nagTimeout": 0,
+    "useI2sAsBuzzer": false
+  },
+  "storeForward": {
+    "enabled": false,
+    "heartbeat": false,
+    "records": 0,
+    "historyReturnMax": 0,
+    "historyReturnWindow": 0,
+    "isServer": false
+  },
+  "rangeTest": {
+    "enabled": false,
+    "sender": 0,
+    "save": false
+  },
+  "telemetry": {
+    "deviceUpdateInterval": 0,
+    "environmentUpdateInterval": 0,
+    "environmentMeasurementEnabled": false,
+    "environmentScreenEnabled": false,
+    "environmentDisplayFahrenheit": false,
+    "airQualityEnabled": false,
+    "airQualityInterval": 0,
+    "powerMeasurementEnabled": false,
+    "powerUpdateInterval": 0,
+    "powerScreenEnabled": false,
+    "healthMeasurementEnabled": false,
+    "healthUpdateInterval": 0,
+    "healthScreenEnabled": false
+  },
+  "cannedMessage": {
+    "rotary1Enabled": false,
+    "inputbrokerPinA": 0,
+    "inputbrokerPinB": 0,
+    "inputbrokerPinPress": 0,
+    "inputbrokerEventCw": "NONE",
+    "inputbrokerEventCcw": "NONE",
+    "inputbrokerEventPress": "NONE",
+    "updown1Enabled": false,
+    "enabled": false,
+    "allowInputSource": "",
+    "sendBell": false
+  },
+  "audio": {
+    "codec2Enabled": false,
+    "pttPin": 0,
+    "bitrate": "CODEC2_DEFAULT",
+    "i2sWs": 0,
+    "i2sSd": 0,
+    "i2sDin": 0,
+    "i2sSck": 0
+  },
+  "remoteHardware": {
+    "enabled": false,
+    "allowUndefinedPinAccess": false,
+    "availablePins": []
+  },
+  "neighborInfo": {
+    "enabled": false,
+    "updateInterval": 0,
+    "transmitOverLora": false
+  },
+  "ambientLighting": {
+    "current": 10,
+    "red": 183,
+    "green": 61,
+    "blue": 184,
+    "ledState": false
+  },
+  "detectionSensor": {
+    "minimumBroadcastSecs": 45,
+    "detectionTriggerType": "LOGIC_HIGH",
+    "enabled": false,
+    "stateBroadcastSecs": 0,
+    "sendBell": false,
+    "name": "",
+    "monitorPin": 0,
+    "usePullup": false
+  },
+  "paxcounter": {
+    "enabled": false,
+    "paxcounterUpdateInterval": 0,
+    "wifiThreshold": 0,
+    "bleThreshold": 0
+  },
+  "version": 0
+}
+
+Channels:
+  Index 0: PRIMARY psk=simple49 { "psk": "Mg==", "name": "GpsChannel", "moduleSettings": { "positionPrecision": 32, "isClientMuted": false }, "channelNum": 0, "id": 0, "uplinkEnabled": false, "downlinkEnabled": false }
+  Index 1: SECONDARY psk=default { "psk": "AQ==", "name": "NONLongFast", "moduleSettings": { "positionPrecision": 0, "isClientMuted": false }, "channelNum": 0, "id": 0, "uplinkEnabled": false, "downlinkEnabled": false }
+  Index 2: SECONDARY psk=simple19 { "psk": "FA==", "name": "FamilyCH", "moduleSettings": { "positionPrecision": 0, "isClientMuted": false }, "channelNum": 0, "id": 0, "uplinkEnabled": false, "downlinkEnabled": false }
+  Index 3: SECONDARY psk=simple73 { "psk": "Sg==", "name": "SensorCH", "moduleSettings": { "positionPrecision": 13, "isClientMuted": false }, "channelNum": 0, "id": 0, "uplinkEnabled": false, "downlinkEnabled": false }
+
+Primary channel URL: https://meshtastic.org/e/#ChMSATIaCkdwc0NoYW5uZWw6AgggEg4IATgBQANIAVAeWBRoAQ
+Complete URL (includes all channels): https://meshtastic.org/e/#ChMSATIaCkdwc0NoYW5uZWw6AgggChISAQEaC05PTkxvbmdGYXN0OgAKDxIBFBoIRmFtaWx5Q0g6AAoREgFKGghTZW5zb3JDSDoCCA0SDggBOAFAA0gBUB5YFGgB
+
+*** A newer version v2.7.7 is available! Consider running "pip install --upgrade meshtastic" ***
+

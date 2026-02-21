@@ -1,0 +1,1909 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4811863,
+                    45.7150605
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:02:34",
+                "altitude": 107.0,
+                "rssi": -61.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4814865,
+                    45.7154681
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:24:00",
+                "altitude": 145.0,
+                "rssi": -76.0,
+                "snr": 6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4813723,
+                    45.7151753
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:24:39",
+                "altitude": 108.0,
+                "rssi": -75.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.481465,
+                    45.7152686
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:26:06",
+                "altitude": 113.0,
+                "rssi": -67.0,
+                "snr": 5.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4812055,
+                    45.7152276
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:27:26",
+                "altitude": 158.0,
+                "rssi": -67.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4812055,
+                    45.7152276
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:28:07",
+                "altitude": 158.0,
+                "rssi": -67.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4820285,
+                    45.715318
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:28:47",
+                "altitude": 78.0,
+                "rssi": -67.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.481072,
+                    45.715254
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:29:27",
+                "altitude": 169.0,
+                "rssi": -66.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.481072,
+                    45.715254
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:30:07",
+                "altitude": 169.0,
+                "rssi": -67.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4811296,
+                    45.7152318
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:31:27",
+                "altitude": 172.0,
+                "rssi": -93.0,
+                "snr": 4.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4811296,
+                    45.7152318
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:32:08",
+                "altitude": 172.0,
+                "rssi": -89.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4815095,
+                    45.7152548
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:32:50",
+                "altitude": 120.0,
+                "rssi": -37.0,
+                "snr": 5.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4816388,
+                    45.715433
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:33:30",
+                "altitude": 150.0,
+                "rssi": -98.0,
+                "snr": 1.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4816388,
+                    45.715433
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:34:10",
+                "altitude": 150.0,
+                "rssi": -86.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.48166,
+                    45.7154205
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:34:50",
+                "altitude": 118.0,
+                "rssi": -85.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.48166,
+                    45.7154205
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:35:29",
+                "altitude": 118.0,
+                "rssi": -85.0,
+                "snr": 5.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4814405,
+                    45.7151515
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:36:09",
+                "altitude": 125.0,
+                "rssi": -95.0,
+                "snr": 1.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4824666,
+                    45.7159713
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:36:40",
+                "altitude": 225.0,
+                "rssi": -92.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4824666,
+                    45.7159713
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:37:19",
+                "altitude": 225.0,
+                "rssi": -94.0,
+                "snr": 2.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4816168,
+                    45.7154695
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:37:59",
+                "altitude": 205.0,
+                "rssi": -98.0,
+                "snr": 1.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4816168,
+                    45.7154695
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:38:40",
+                "altitude": 205.0,
+                "rssi": -93.0,
+                "snr": 2.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4816168,
+                    45.7148868
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:39:21",
+                "altitude": 112.0,
+                "rssi": -94.0,
+                "snr": 4.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4815013,
+                    45.7154161
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:39:59",
+                "altitude": 189.0,
+                "rssi": -89.0,
+                "snr": 4.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4815013,
+                    45.7154161
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:40:46",
+                "altitude": 189.0,
+                "rssi": -90.0,
+                "snr": 5.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4814966,
+                    45.7152973
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:41:26",
+                "altitude": 179.0,
+                "rssi": -98.0,
+                "snr": 2.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4815703,
+                    45.7152985
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:42:20",
+                "altitude": 142.0,
+                "rssi": -89.0,
+                "snr": 6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4817555,
+                    45.7152891
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:43:00",
+                "altitude": 142.0,
+                "rssi": -69.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4817555,
+                    45.7152891
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:43:52",
+                "altitude": 142.0,
+                "rssi": -74.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4817421,
+                    45.7154346
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:44:41",
+                "altitude": 137.0,
+                "rssi": -66.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4778381,
+                    45.7101748
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:47:14",
+                "altitude": 78.0,
+                "speed": 21.0,
+                "rssi": -91.0,
+                "snr": 4.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4777585,
+                    45.7072886
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:48:14",
+                "altitude": 56.0,
+                "speed": 25.0,
+                "rssi": -93.0,
+                "snr": 4.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4777585,
+                    45.7072886
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:48:59",
+                "altitude": 56.0,
+                "speed": 25.0,
+                "rssi": -113.0,
+                "snr": -10.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4778736,
+                    45.7026823
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:49:39",
+                "altitude": -20.0,
+                "speed": 34.0,
+                "rssi": -113.0,
+                "snr": -12.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4681076,
+                    45.7017361
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 03:54:08",
+                "altitude": 33.0,
+                "speed": 6.0,
+                "rssi": -110.0,
+                "snr": -8.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.483519,
+                    45.6835108
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:13:12",
+                "altitude": 178.0,
+                "speed": 22.0,
+                "rssi": -109.0,
+                "snr": -7.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4882941,
+                    45.6873808
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:14:41",
+                "altitude": 241.0,
+                "speed": 23.0,
+                "rssi": -67.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4882941,
+                    45.6873808
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:15:30",
+                "altitude": 241.0,
+                "speed": 23.0,
+                "rssi": -65.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.502236,
+                    45.7020101
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:24:03",
+                "altitude": 197.0,
+                "speed": 19.0,
+                "rssi": -111.0,
+                "snr": -9.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4983148,
+                    45.702531
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:24:58",
+                "altitude": 169.0,
+                "speed": 17.0,
+                "rssi": -67.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5056945,
+                    45.7071945
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:32:49",
+                "altitude": -113.0,
+                "speed": 15.0,
+                "rssi": -68.0,
+                "snr": 5.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.502522,
+                    45.710229
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:34:30",
+                "altitude": -158.0,
+                "speed": 17.0,
+                "rssi": -69.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.507149,
+                    45.7101385
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:36:32",
+                "altitude": -159.0,
+                "speed": 16.0,
+                "rssi": -67.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5027213,
+                    45.70795
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:38:41",
+                "altitude": -157.0,
+                "speed": 4.0,
+                "rssi": -69.0,
+                "snr": 7.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.507797,
+                    45.7041513
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:44:10",
+                "altitude": -150.0,
+                "speed": 16.0,
+                "rssi": -37.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4965235,
+                    45.7082346
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:49:16",
+                "altitude": 47.0,
+                "speed": 16.0,
+                "rssi": -68.0,
+                "snr": 6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.486229,
+                    45.7091308
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:51:47",
+                "altitude": -100.0,
+                "speed": 10.0,
+                "rssi": -111.0,
+                "snr": -8.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.483491,
+                    45.7101206
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:52:47",
+                "altitude": -100.0,
+                "speed": 5.0,
+                "rssi": -38.0,
+                "snr": 5.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4820293,
+                    45.7098746
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:53:27",
+                "altitude": -79.0,
+                "speed": 5.0,
+                "rssi": -108.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4775973,
+                    45.7091135
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:54:55",
+                "altitude": 239.0,
+                "speed": 15.0,
+                "rssi": -103.0,
+                "snr": -2.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4760405,
+                    45.7129306
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:58:18",
+                "altitude": 289.0,
+                "speed": 15.0,
+                "rssi": -95.0,
+                "snr": 2.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4777071,
+                    45.7138588
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:59:06",
+                "altitude": 285.0,
+                "speed": 13.0,
+                "rssi": -82.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4796793,
+                    45.7150373
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 04:59:42",
+                "altitude": 207.0,
+                "speed": 10.0,
+                "rssi": -73.0,
+                "snr": 6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.48025,
+                    45.7149118
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:01:08",
+                "altitude": 207.0,
+                "rssi": -69.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4803148,
+                    45.7152613
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:01:47",
+                "altitude": 203.0,
+                "rssi": -74.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4804395,
+                    45.7149468
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:57:31",
+                "altitude": 134.0,
+                "rssi": -46.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4806515,
+                    45.7143883
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:58:11",
+                "altitude": 172.0,
+                "rssi": -79.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4806515,
+                    45.7143883
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:58:50",
+                "altitude": 172.0,
+                "rssi": -60.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4806315,
+                    45.7150963
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 05:59:35",
+                "altitude": 172.0,
+                "rssi": -62.0,
+                "snr": 6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4806498,
+                    45.7151356
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:00:10",
+                "altitude": 80.0,
+                "rssi": -61.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4806498,
+                    45.7151356
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:00:57",
+                "altitude": 80.0,
+                "rssi": -61.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4805625,
+                    45.7150705
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:01:37",
+                "altitude": 101.0,
+                "rssi": -61.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4805933,
+                    45.7151388
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:02:16",
+                "altitude": 84.0,
+                "rssi": -59.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4805933,
+                    45.7151388
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:02:56",
+                "altitude": 84.0,
+                "rssi": -61.0,
+                "snr": 6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4804668,
+                    45.715034
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:03:37",
+                "altitude": 126.0,
+                "rssi": -62.0,
+                "snr": 6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.480551,
+                    45.7145321
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:04:17",
+                "altitude": 215.0,
+                "rssi": -61.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.480551,
+                    45.7145321
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:05:06",
+                "altitude": 215.0,
+                "rssi": -60.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.480859,
+                    45.7151971
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:05:38",
+                "altitude": 52.0,
+                "rssi": -90.0,
+                "snr": 5.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.480859,
+                    45.7151971
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:06:17",
+                "altitude": 52.0,
+                "rssi": -65.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4796866,
+                    45.713522
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:06:58",
+                "altitude": 275.0,
+                "speed": 18.0,
+                "rssi": -81.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.47636,
+                    45.712408
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:07:38",
+                "altitude": 188.0,
+                "speed": 26.0,
+                "rssi": -92.0,
+                "snr": 4.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.47636,
+                    45.712408
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:08:19",
+                "altitude": 188.0,
+                "speed": 26.0,
+                "rssi": -108.0,
+                "snr": -4.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.481029,
+                    45.6988776
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:10:56",
+                "altitude": 127.0,
+                "speed": 64.0,
+                "rssi": -32.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4912751,
+                    45.6960416
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:12:06",
+                "altitude": 127.0,
+                "speed": 75.0,
+                "rssi": -32.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.50205,
+                    45.6872686
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:14:24",
+                "altitude": 125.0,
+                "speed": 72.0,
+                "rssi": -65.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5294316,
+                    45.6826616
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:15:15",
+                "altitude": 117.0,
+                "speed": 71.0,
+                "rssi": -66.0,
+                "snr": 6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.547392,
+                    45.5883516
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:28:23",
+                "altitude": 78.0,
+                "speed": 112.0,
+                "rssi": -69.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5889886,
+                    45.562812
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:31:50",
+                "altitude": 19.0,
+                "speed": 20.0,
+                "rssi": -111.0,
+                "snr": -6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5889886,
+                    45.562812
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:33:16",
+                "altitude": 19.0,
+                "speed": 20.0,
+                "rssi": -66.0,
+                "snr": 7.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5988725,
+                    45.5576605
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:34:36",
+                "altitude": 98.0,
+                "speed": 9.0,
+                "rssi": -110.0,
+                "snr": -6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5988725,
+                    45.5576605
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:35:12",
+                "altitude": 98.0,
+                "speed": 9.0,
+                "rssi": -110.0,
+                "snr": -6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6052205,
+                    45.5480588
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:41:56",
+                "altitude": 142.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6048468,
+                    45.5482761
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 06:59:48",
+                "altitude": 101.0,
+                "speed": 2.0,
+                "rssi": -111.0,
+                "snr": -6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.605717,
+                    45.5483041
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:00:37",
+                "altitude": 101.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6054253,
+                    45.5481676
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:06:30",
+                "altitude": 111.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6054176,
+                    45.5480725
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:12:37",
+                "altitude": 98.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6046088,
+                    45.5485125
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:17:56",
+                "altitude": 182.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6053051,
+                    45.5482473
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:20:32",
+                "altitude": 126.0,
+                "rssi": -110.0,
+                "snr": -6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.604492,
+                    45.5482535
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:21:55",
+                "altitude": 287.0,
+                "rssi": -111.0,
+                "snr": -7.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.604492,
+                    45.5482535
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:22:34",
+                "altitude": 287.0,
+                "rssi": -112.0,
+                "snr": -7.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.604861,
+                    45.5485753
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:26:00",
+                "altitude": 127.0,
+                "rssi": -110.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6054198,
+                    45.5480856
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:33:16",
+                "altitude": 55.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6056605,
+                    45.547695
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:35:19",
+                "altitude": -24.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6055245,
+                    45.5481613
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:38:40",
+                "altitude": -4.0,
+                "rssi": -110.0,
+                "snr": -6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6050558,
+                    45.5483696
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:40:38",
+                "altitude": 142.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.605528,
+                    45.548178
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:44:00",
+                "altitude": 67.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6053213,
+                    45.5484463
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:48:52",
+                "altitude": 92.0,
+                "rssi": -112.0,
+                "snr": -7.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6052308,
+                    45.548338
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 07:52:45",
+                "altitude": 123.0,
+                "rssi": -65.0,
+                "snr": 6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6049988,
+                    45.548676
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:13:34",
+                "altitude": 208.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6051015,
+                    45.549034
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:14:30",
+                "altitude": 177.0,
+                "rssi": -67.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6051773,
+                    45.5486095
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:20:09",
+                "altitude": 242.0,
+                "speed": 1.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6053876,
+                    45.5489891
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:31:52",
+                "altitude": 167.0,
+                "rssi": -111.0,
+                "snr": -7.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6051671,
+                    45.5488215
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:33:16",
+                "altitude": 301.0,
+                "speed": 3.0,
+                "rssi": -110.0,
+                "snr": -6.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6052151,
+                    45.5481015
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:40:06",
+                "altitude": 54.0,
+                "rssi": -111.0,
+                "snr": -7.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6053066,
+                    45.5481493
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:46:50",
+                "altitude": 63.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6052335,
+                    45.5481521
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 08:54:10",
+                "altitude": 86.0,
+                "rssi": -111.0,
+                "snr": -6.5
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6055213,
+                    45.5481191
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 09:09:36",
+                "altitude": 71.0,
+                "speed": 7.0,
+                "rssi": -111.0,
+                "snr": -6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5942638,
+                    45.5625868
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 09:13:00",
+                "altitude": 38.0,
+                "speed": 5.0,
+                "rssi": -66.0,
+                "snr": 7.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5933441,
+                    45.56365
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 09:14:14",
+                "altitude": 29.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.6107305,
+                    45.5688758
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 09:16:45",
+                "altitude": 4.0,
+                "speed": 73.0,
+                "rssi": -111.0,
+                "snr": -7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.5328696,
+                    45.68258
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:27:24",
+                "altitude": 80.0,
+                "speed": 39.0,
+                "rssi": -69.0,
+                "snr": 7.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4872803,
+                    45.6980293
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:31:20",
+                "altitude": 60.0,
+                "speed": 78.0,
+                "rssi": -107.0,
+                "snr": -3.0
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.47643,
+                    45.706821
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:33:13",
+                "altitude": 90.0,
+                "speed": 48.0,
+                "rssi": -101.0,
+                "snr": 1.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.47643,
+                    45.706821
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:33:57",
+                "altitude": 90.0,
+                "speed": 48.0,
+                "rssi": -87.0,
+                "snr": 5.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4764618,
+                    45.71257
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:34:31",
+                "altitude": 160.0,
+                "speed": 39.0,
+                "rssi": -81.0,
+                "snr": 6.75
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4764618,
+                    45.71257
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:35:13",
+                "altitude": 160.0,
+                "speed": 39.0,
+                "rssi": -64.0,
+                "snr": 6.25
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    -122.4799695,
+                    45.7146091
+                ]
+            },
+            "properties": {
+                "timestamp": "2025-04-20 11:35:53",
+                "altitude": 158.0,
+                "speed": 21.0,
+                "rssi": -59.0,
+                "snr": 5.75
+            }
+        }
+    ]
+}

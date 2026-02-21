@@ -1,0 +1,551 @@
+
+''''
+from flask import Flask, jsonify
+
+app = Flask(__name__)
+
+@app.route("/test", methods=["GET"])
+def test():
+    return jsonify({"message": "Flask is running!"})
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=3005)
+'''
+'''
+
+app = Flask(__name__)
+
+# Allow CORS from specified origins
+CORS(app, resources={r"/*": {"origins": ["http://10.147.17.236:3000", 
+                                         "http://192.168.0.147:3000", 
+                                         "http://192.168.0.147:5005", 
+                                         "http://10.147.17.236:5005"]}})
+
+# Initialize Flask-SocketIO with CORS support for WebSocket
+socketio = SocketIO(app, cors_allowed_origins=["http://10.147.17.236:3000", 
+                                               "http://192.168.0.147:3000"])
+
+'''
+
+#app = Flask(__name__, static_folder="build")
+
+# Allow CORS from React app origin
+#CORS(app, resources={r"/*": {"origins": ["http://192.168.0.147:3000"]}})
+# cors has to have the ips of your local ip and zerotier. 
+
+# CORS(app, resources={r"/*": {"origins": ["http://10.147.17.236:3000","http://192.168.0.147:3000","http://192.168.0.147:5005","http://10.147.17.236:5005"]}})
+#CORS(app)
+#CORS(app, resources={r"/*": {"origins": "*"}})  # For development, allow all origins
+
+
+#app = Flask(__name__, static_folder="build")
+
+# Allow CORS from React app origin
+#CORS(app, resources={r"/*": {"origins": ["http://192.168.0.147:3000"]}})
+# cors has to have the ips of your local ip and zerotier. 
+
+# CORS(app, resources={r"/*": {"origins": ["http://10.147.17.236:3000","http://192.168.0.147:3000","http://192.168.0.147:5005","http://10.147.17.236:5005"]}})
+#CORS(app)
+#CORS(app, resources={r"/*": {"origins": "*"}})  # For development, allow all origins
+
+
+#CORS(app, resources={r"/*": {"origins": ["http://10.147.17.236:3000", 
+      #                                   "http://192.168.0.147:3000", 
+    #                                     "http://192.168.0.147:5005", 
+    #                                     "http://10.147.17.236:5005"]}})
+
+## -------------------------------------------------
+
+## from here down works
+
+'''
+# cached file - to keep the cache persistent accross devices. 
+from flask import Flask, jsonify, request,send_from_directory, stream_with_context, Response
+from flask_cors import CORS
+
+## my mqtt handler service mqtt_handler.py
+## this is to keep it seperate to debut and see lobs of logs
+## 1_16_25
+
+from mqtt_handler import init_mqtt,mqtt_data
+
+from garminconnect import (
+    Garmin,
+    GarminConnectConnectionError,
+    GarminConnectTooManyRequestsError,
+    GarminConnectAuthenticationError,
+)
+from datetime import datetime, timedelta
+import time
+import json
+import os
+from flask_socketio import SocketIO
+import paho.mqtt.client as mqtt
+
+
+
+app = Flask(__name__)
+
+
+CORS(app, resources={r"/*": {"origins": ["https://webzter30.ngrok.app","http://localhost:3000","https://react-webzter30.ngrok.app" ]}})
+
+
+
+# Replace with your Garmin Connect credentials
+GARMIN_USERNAME = "webzter30@yahoo.com"
+GARMIN_PASSWORD = "Thirty+one=32"
+
+# Cache configuration
+CACHE_DURATION = 30 * 60  # Cache duration in seconds (30 minutes)
+CACHE_FILE = "cache.json"  # File to store cache data
+
+
+
+# MQTT Configuration
+app.config['MQTT_BROKER_URL'] = '192.168.0.135'  # Your broker IP
+app.config['MQTT_BROKER_PORT'] = 1883
+app.config['MQTT_USERNAME'] = ''
+app.config['MQTT_PASSWORD'] = ''
+app.config['MQTT_KEEPALIVE'] = 5
+app.config['MQTT_TLS_ENABLED'] = False  # Set True if your broker supports TLS
+
+# Initialize MQTT
+init_mqtt(app)
+
+
+
+# Initialize cache
+def load_cache_from_file():
+    if os.path.exists(CACHE_FILE):
+        with open(CACHE_FILE, "r") as cache_file:
+            return json.load(cache_file)
+    return {"data": None, "last_updated": 0}
+
+
+def save_cache_to_file():
+    with open(CACHE_FILE, "w") as cache_file:
+        json.dump(cache, cache_file)
+
+
+cache = load_cache_from_file()
+
+
+# Function to filter and convert activities
+def filter_and_convert_activities(activities):
+    filtered_activities = []
+    #total_duration =[]
+    for activity in activities:
+        if activity["activityType"]["typeKey"] in ["trail_running", "cycling"]:
+            # Convert distance from meters to miles (1 meter = 0.000621371 miles)
+            activity["distance"] = round(activity["distance"] * 0.000621371, 2)
+            
+
+             # Convert duration from seconds to hours and minutes
+            total_seconds = activity["duration"]
+            hours = int(total_seconds // 3600)
+            minutes = int((total_seconds % 3600) // 60)
+            activity["duration"] = f"{hours}h {minutes}m"
+            
+            #total_duration.append(activity["duration"])
+            filtered_activities.append(activity)
+
+    return filtered_activities
+
+
+@app.route("/test")
+def test():
+    return "Garmin Connect API is working!"
+
+
+@app.route("/garmin/activities", methods=["GET"])
+def get_garmin_activities():
+    # Check if cache is valid
+    # comment out if you don't want to bypass casche and hit the garmin site
+    # up for data 1/14/25
+
+    if time.time() - cache["last_updated"] < CACHE_DURATION:
+        print("Returning cached Garmin data.")
+
+        #print_data = jsonify({"activities": filtered_activities})
+        #print(print_data)
+        return jsonify({"activities": cache["data"]})
+     # and leave below
+
+
+    try:
+        # Initialize Garmin client
+
+        print("Cache age:", time.time() - cache["last_updated"])
+        print("Cache contents:", cache)
+        client = Garmin(GARMIN_USERNAME, GARMIN_PASSWORD)
+        client.login()
+
+        # Get current date and calculate 7 days ago
+        # changed to 30 days 1_15_24
+        today = datetime.now()
+        seven_days_ago = today - timedelta(days=30)
+
+        # Format dates as strings (e.g., "YYYY-MM-DD")
+        from_date = seven_days_ago.strftime("%Y-%m-%d")
+        to_date = today.strftime("%Y-%m-%d")
+
+        print(f"Fetching activities from {from_date} to {to_date}")
+
+       
+        # Fetch activities for the last 7 days
+        raw_activities = client.get_activities_by_date(from_date, to_date)
+
+        print("Raw activities fetched:", raw_activities)
+        # Filter and convert activities
+        filtered_activities = filter_and_convert_activities(raw_activities)
+
+        # Update cache
+        cache["data"] = filtered_activities
+        cache["last_updated"] = time.time()
+        save_cache_to_file()
+       
+        return jsonify({"activities": filtered_activities})
+
+    except GarminConnectAuthenticationError:
+        return jsonify({"error": "Failed to authenticate with Garmin Connect"}), 401
+    except GarminConnectTooManyRequestsError:
+        return jsonify({"error": "Too many requests to Garmin Connect API"}), 429
+    except GarminConnectConnectionError:
+        return jsonify({"error": "Connection error with Garmin Connect API"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+# Just a test here with fictitious data
+@app.route("/test_garmin/activities", methods=["GET"])
+def garmin_activities():
+    # Sample Garmin activity data
+    data = {
+        "activities": [
+            {
+                "activityId": 17944604602,
+                "activityName": "Clark County Trail Running",
+                "distance": 3725.72,
+                "calories": 294,
+                "duration": 1468.27,
+                "elevationGain": 47.72,
+                "averageHR": 150,
+                "activityType": {"typeKey": "trail_running"}
+            }
+        ]
+    }
+    return jsonify(data)
+
+
+
+
+
+@app.route("/mqtt/data", methods=["GET"])
+def get_mqtt_data():
+    return jsonify({"mqtt_data": mqtt_data})
+    #return jsonify(get_mqtt_data())
+
+
+# Serve React static files/// this is if your in production mode
+# serving statice react page through flask/you have to build the npm
+# each time in the react side and then copy over the build file to the react
+# pain in the ass. 
+
+@app.route("/mqtt/stream", methods=["GET"])
+def sse_mqtt_data():
+    """Stream MQTT data using SSE."""
+    def event_stream():
+        last_seen = 0  # To avoid resending the same data
+        while True:
+            if len(mqtt_data) > last_seen:
+                # Send new data as an SSE event
+                for new_data in mqtt_data[last_seen:]:
+                    yield f"data: {json.dumps(new_data)}\n\n"
+                last_seen = len(mqtt_data)
+            time.sleep(1)  # Adjust the interval as needed
+
+    return Response(stream_with_context(event_stream()), content_type='text/event-stream')
+
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_react(path):
+    if path and path.startswith("static/"):
+        return send_from_directory(app.static_folder, path)
+    return send_from_directory(app.static_folder, "index.html")
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=3005)
+
+'''
+
+## faze two 2/22/25 with meshtastic telemetry and gps nodes. 
+
+# cached file - to keep the cache persistent across devices. 
+from flask import Flask, jsonify, request, send_from_directory, stream_with_context, Response
+from flask_cors import CORS
+import pandas as pd
+import json
+import os
+import time
+import psutil  # To check running processes
+from datetime import datetime, timedelta
+from flask_socketio import SocketIO
+import paho.mqtt.client as mqtt
+import threading
+import subprocess
+
+import numpy as np  # ✅ Import this to check for NaN values
+
+from mqtt_taco_gps_logger import run_mqtt_in_thread
+
+
+from garminconnect import (
+    Garmin,
+    GarminConnectConnectionError,
+    GarminConnectTooManyRequestsError,
+    GarminConnectAuthenticationError,
+)
+
+
+# 🔹 Function to check if `mqtt_taco_gps_logger.py` is already running
+def is_mqtt_logger_running():
+    for process in psutil.process_iter(attrs=['cmdline']):
+        try:
+            if process.info['cmdline'] and "mqtt_taco_gps_logger.py" in " ".join(process.info['cmdline']):
+                return True
+        except (psutil.NoSuchProcess, psutil.AccessDenied, psutil.ZombieProcess):
+            pass
+    return False
+
+
+
+if threading.active_count() == 1:  # Ensures only one instance starts
+    print("Starting MQTT Logger...")
+    run_mqtt_in_thread()
+else:
+    print("MQTT Logger is already running.")
+
+
+
+# Start Node Logger in the background when Flask starts
+subprocess.Popen(["/home/webzter30/Projects/flask_react_project/flask-backend/venv/bin/python", 
+                  "/home/webzter30/Projects/flask_react_project/flask-backend/node_logger.py"])
+
+
+
+# MQTT handler service
+from mqtt_handler import init_mqtt, mqtt_data  # Your existing MQTT handler
+#from mqtt_taco_gps_logger import run_mqtt_in_thread  # Import the new MQTT logger
+
+app = Flask(__name__)
+
+
+
+CORS(app, supports_credentials=True)
+
+@app.after_request
+def apply_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "https://react-webzter30.ngrok.app"
+    response.headers["Access-Control-Allow-Credentials"] = "true"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS, DELETE, PUT"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    return response
+
+'''
+CORS(app, resources={r"/*": {"origins": ["https://webzter30.ngrok.app", "http://localhost:3000", "https://react-webzter30.ngrok.app,"]}})
+'''
+
+
+# Replace with your Garmin Connect credentials
+GARMIN_USERNAME = "webzter30@yahoo.com"
+GARMIN_PASSWORD = "Thirty+one=32"
+
+# Cache configuration
+CACHE_DURATION = 30 * 60  # Cache duration in seconds (30 minutes)
+CACHE_FILE = "cache.json"  # File to store cache data
+
+
+
+# Initialize cache
+def load_cache_from_file():
+    if os.path.exists(CACHE_FILE):
+        with open(CACHE_FILE, "r") as cache_file:
+            return json.load(cache_file)
+    return {"data": None, "last_updated": 0}
+
+
+def save_cache_to_file():
+    with open(CACHE_FILE, "w") as cache_file:
+        json.dump(cache, cache_file)
+
+
+cache = load_cache_from_file()
+
+# MQTT Configuration
+app.config['MQTT_BROKER_URL'] = '192.168.0.135'  # Your broker IP
+app.config['MQTT_BROKER_PORT'] = 1883
+app.config['MQTT_USERNAME'] = ''
+app.config['MQTT_PASSWORD'] = ''
+app.config['MQTT_KEEPALIVE'] = 5
+app.config['MQTT_TLS_ENABLED'] = False  # Set True if your broker supports TLS
+
+# Initialize MQTT (existing setup)
+init_mqtt(app)
+
+
+
+# 🔹 Start `mqtt_taco_gps_logger.py` only if it's NOT already running
+if not is_mqtt_logger_running():
+    print("Starting MQTT Logger...")
+    #run_mqtt_in_thread()
+else:
+    print("MQTT Logger is already running.")
+
+# 🔹 API to serve telemetry data
+CSV_FILE = "taco_telemetry_data.csv"
+
+@app.route('/api/telemetry', methods=['GET'])
+def get_telemetry():
+    """Serve telemetry and GPS data from CSV as JSON."""
+    try:
+        df = pd.read_csv(CSV_FILE)
+
+
+        
+        # ✅ Replace all NaN values with "N/A" before sending JSON response
+        df = df.replace({np.nan: "N/A"})
+
+        # ✅ Drop duplicate messages from the same sender at the same timestamp
+        df = df.drop_duplicates(subset=["sender_name", "timestamp_unix"], keep="last")
+
+        df["sender_name"] = df["sender_name"].fillna("Unknown Node")
+        data = df.tail(50).to_dict(orient="records")
+        return jsonify(data)
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/test")
+def test():
+    return "Garmin Connect API is working!"
+
+
+def filter_and_convert_activities(activities):
+    """Filter Garmin activities and convert distance/duration units."""
+    filtered_activities = []
+    
+    for activity in activities:
+        if activity["activityType"]["typeKey"] in ["trail_running", "cycling"]:
+            # Convert distance from meters to miles (1 meter = 0.000621371 miles)
+            activity["distance"] = round(activity["distance"] * 0.000621371, 2)
+
+            # Convert duration from seconds to hours and minutes
+            total_seconds = activity["duration"]
+            hours = int(total_seconds // 3600)
+            minutes = int((total_seconds % 3600) // 60)
+            activity["duration"] = f"{hours}h {minutes}m"
+
+            filtered_activities.append(activity)
+
+    return filtered_activities
+
+@app.route("/garmin/activities", methods=["GET"])
+def get_garmin_activities():
+    """Fetch Garmin activities with caching."""
+    if time.time() - cache["last_updated"] < CACHE_DURATION:
+        print("Returning cached Garmin data.")
+        return jsonify({"activities": cache["data"]})
+
+    try:
+        client = Garmin(GARMIN_USERNAME, GARMIN_PASSWORD)
+        client.login()
+
+        today = datetime.now()
+        thirty_days_ago = today - timedelta(days=30)
+        from_date = thirty_days_ago.strftime("%Y-%m-%d")
+        to_date = today.strftime("%Y-%m-%d")
+
+        print(f"Fetching activities from {from_date} to {to_date}")
+        raw_activities = client.get_activities_by_date(from_date, to_date)
+
+        filtered_activities = filter_and_convert_activities(raw_activities)
+        cache["data"] = filtered_activities
+        cache["last_updated"] = time.time()
+        save_cache_to_file()
+
+        return jsonify({"activities": filtered_activities})
+
+    except GarminConnectAuthenticationError:
+        return jsonify({"error": "Failed to authenticate with Garmin Connect"}), 401
+    except GarminConnectTooManyRequestsError:
+        return jsonify({"error": "Too many requests to Garmin Connect API"}), 429
+    except GarminConnectConnectionError:
+        return jsonify({"error": "Connection error with Garmin Connect API"}), 500
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route("/mqtt/data", methods=["GET"])
+def get_mqtt_data():
+    return jsonify({"mqtt_data": mqtt_data})
+
+@app.route("/mqtt/stream", methods=["GET"])
+def sse_mqtt_data():
+    """Stream MQTT data using SSE."""
+    def event_stream():
+        last_seen = 0
+        while True:
+            if len(mqtt_data) > last_seen:
+                for new_data in mqtt_data[last_seen:]:
+                    yield f"data: {json.dumps(new_data)}\n\n"
+                last_seen = len(mqtt_data)
+            time.sleep(1)
+
+    return Response(stream_with_context(event_stream()), content_type='text/event-stream')
+
+
+## latest telemetry to fro node messages/telemetry/gps data ect. 
+@app.route('/api/latest_telemetry', methods=['GET'])
+def get_latest_telemetry():
+    """Fetch the latest telemetry and GPS data per node from CSV."""
+    try:
+        df = pd.read_csv(CSV_FILE)
+
+        # ✅ Replace NaN values with "N/A"
+        df = df.replace({np.nan: "N/A"})
+
+        # ✅ Keep only the latest entry per node
+        latest_data = df.sort_values(by=["timestamp_unix"], ascending=False).drop_duplicates(subset=["sender_name"])
+
+        # ✅ Convert to JSON response
+        data = latest_data.to_dict(orient="records")
+        return jsonify({"nodes": data})
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    
+
+
+@app.route("/", defaults={"path": ""})
+@app.route("/<path:path>")
+def serve_react(path):
+    if path and path.startswith("static/"):
+        return send_from_directory(app.static_folder, path)
+    return send_from_directory(app.static_folder, "index.html")
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=3005, debug=False, use_reloader=False)
+
+'''
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=3005)
+
+    '''
+
+
+'''
+if __name__ == "__main__":
+    import os
+    if os.environ.get("WERKZEUG_RUN_MAIN") == "true":
+        app.run(debug=True, host="0.0.0.0", port=3005)
+'''
