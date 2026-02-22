@@ -37,6 +37,10 @@ if not os.path.exists(CSV_FILE):
 # 🔹 Set timezone
 LOCAL_TZ = pytz.timezone("America/Los_Angeles")
 
+# Prefer Tailscale/MagicDNS for broker, allow overrides.
+MQTT_BROKER_HOST = os.getenv("MQTT_BROKER_HOST", "pi4homemosquitto.tail661e3d.ts.net")
+MQTT_BROKER_PORT = int(os.getenv("MQTT_BROKER_PORT", "1883"))
+
 
 # 🔹 Function to check if another instance of the script is running
 def is_already_running():
@@ -196,8 +200,8 @@ def start_mqtt():
     client.on_message = on_message
 
     try:
-        print("🚀 Connecting to MQTT broker at 192.168.0.135...")
-        client.connect("192.168.0.135", 1883, 60)
+        print(f"🚀 Connecting to MQTT broker at {MQTT_BROKER_HOST}:{MQTT_BROKER_PORT}...")
+        client.connect(MQTT_BROKER_HOST, MQTT_BROKER_PORT, 60)
         client.loop_forever()
     except Exception as e:
         print(f"⚠️ MQTT Connection Error: {e}")
@@ -211,4 +215,3 @@ if __name__ == "__main__":
        if is_already_running():
         print("⚠️ Another instance of mqtt_taco_gps_logger.py is already running. Exiting...")
         exit()
-

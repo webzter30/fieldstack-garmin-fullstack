@@ -98,12 +98,18 @@ GARMIN_PASSWORD = "Thirty+one=32"
 # Cache configuration
 CACHE_DURATION = 30 * 60  # Cache duration in seconds (30 minutes)
 CACHE_FILE = "cache.json"  # File to store cache data
+GARMIN_LOOKBACK_DAYS = int(os.getenv("GARMIN_LOOKBACK_DAYS", "180"))
+GARMIN_LOOKBACK_DAYS = int(os.getenv("GARMIN_LOOKBACK_DAYS", "180"))
+GARMIN_LOOKBACK_DAYS = int(os.getenv("GARMIN_LOOKBACK_DAYS", "180"))
 
 
 
 # MQTT Configuration
-app.config['MQTT_BROKER_URL'] = '192.168.0.135'  # Your broker IP
-app.config['MQTT_BROKER_PORT'] = 1883
+MQTT_BROKER_HOST = os.getenv("MQTT_BROKER_HOST", "pi4homemosquitto.tail661e3d.ts.net")
+MQTT_BROKER_PORT = int(os.getenv("MQTT_BROKER_PORT", "1883"))
+
+app.config['MQTT_BROKER_URL'] = MQTT_BROKER_HOST
+app.config['MQTT_BROKER_PORT'] = MQTT_BROKER_PORT
 app.config['MQTT_USERNAME'] = ''
 app.config['MQTT_PASSWORD'] = ''
 app.config['MQTT_KEEPALIVE'] = 5
@@ -294,6 +300,7 @@ from flask_socketio import SocketIO
 import paho.mqtt.client as mqtt
 import threading
 import subprocess
+import sys
 
 import numpy as np  # ✅ Import this to check for NaN values
 
@@ -328,9 +335,13 @@ else:
 
 
 
+# Paths for service-safe startup behavior
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+NODE_LOGGER_SCRIPT = os.path.join(BASE_DIR, "node_logger.py")
+PYTHON_BIN = os.getenv("PYTHON_BIN", sys.executable)
+
 # Start Node Logger in the background when Flask starts
-subprocess.Popen(["/home/webzter30/Projects/flask_react_project/flask-backend/venv/bin/python", 
-                  "/home/webzter30/Projects/flask_react_project/flask-backend/node_logger.py"])
+subprocess.Popen([PYTHON_BIN, NODE_LOGGER_SCRIPT], cwd=BASE_DIR)
 
 
 
@@ -338,15 +349,33 @@ subprocess.Popen(["/home/webzter30/Projects/flask_react_project/flask-backend/ve
 from mqtt_handler import init_mqtt, mqtt_data  # Your existing MQTT handler
 #from mqtt_taco_gps_logger import run_mqtt_in_thread  # Import the new MQTT logger
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="build", static_url_path="")
 
 
 
 CORS(app, supports_credentials=True)
 
+DEFAULT_CORS_ORIGINS = ",".join([
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://pi5.tail661e3d.ts.net:3000",
+    "http://100.65.190.38:3000",
+    "http://pi5.tail661e3d.ts.net:3005",
+    "http://100.65.190.38:3005",
+])
+
+CORS_ALLOWED_ORIGINS = {
+    origin.strip()
+    for origin in os.getenv("CORS_ALLOWED_ORIGINS", DEFAULT_CORS_ORIGINS).split(",")
+    if origin.strip()
+}
+
 @app.after_request
 def apply_cors(response):
-    response.headers["Access-Control-Allow-Origin"] = "https://react-webzter30.ngrok.app"
+    origin = request.headers.get("Origin")
+    if origin in CORS_ALLOWED_ORIGINS:
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
     response.headers["Access-Control-Allow-Credentials"] = "true"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS, DELETE, PUT"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
@@ -364,6 +393,7 @@ GARMIN_PASSWORD = "Thirty+one=32"
 # Cache configuration
 CACHE_DURATION = 30 * 60  # Cache duration in seconds (30 minutes)
 CACHE_FILE = "cache.json"  # File to store cache data
+GARMIN_LOOKBACK_DAYS = int(os.getenv("GARMIN_LOOKBACK_DAYS", "180"))
 
 
 
@@ -383,8 +413,11 @@ def save_cache_to_file():
 cache = load_cache_from_file()
 
 # MQTT Configuration
-app.config['MQTT_BROKER_URL'] = '192.168.0.135'  # Your broker IP
-app.config['MQTT_BROKER_PORT'] = 1883
+MQTT_BROKER_HOST = os.getenv("MQTT_BROKER_HOST", "pi4homemosquitto.tail661e3d.ts.net")
+MQTT_BROKER_PORT = int(os.getenv("MQTT_BROKER_PORT", "1883"))
+
+app.config['MQTT_BROKER_URL'] = MQTT_BROKER_HOST
+app.config['MQTT_BROKER_PORT'] = MQTT_BROKER_PORT
 app.config['MQTT_USERNAME'] = ''
 app.config['MQTT_PASSWORD'] = ''
 app.config['MQTT_KEEPALIVE'] = 5
@@ -433,9 +466,12 @@ def test():
 def filter_and_convert_activities(activities):
     """Filter Garmin activities and convert distance/duration units."""
     filtered_activities = []
+    keywords = ("trail_running", "cycling", "cardio", "walk", "ski", "hike")
     
     for activity in activities:
-        if activity["activityType"]["typeKey"] in ["trail_running", "cycling"]:
+        type_key = activity.get("activityType", {}).get("typeKey", "").lower()
+
+        if any(key in type_key for key in keywords):
             # Convert distance from meters to miles (1 meter = 0.000621371 miles)
             activity["distance"] = round(activity["distance"] * 0.000621371, 2)
 
@@ -452,7 +488,10 @@ def filter_and_convert_activities(activities):
 @app.route("/garmin/activities", methods=["GET"])
 def get_garmin_activities():
     """Fetch Garmin activities with caching."""
-    if time.time() - cache["last_updated"] < CACHE_DURATION:
+    refresh_param = (request.args.get("refresh", "") or "").strip().lower()
+    force_refresh = refresh_param in {"1", "true", "yes", "y"}
+
+    if not force_refresh and time.time() - cache["last_updated"] < CACHE_DURATION:
         print("Returning cached Garmin data.")
         return jsonify({"activities": cache["data"]})
 
@@ -461,11 +500,12 @@ def get_garmin_activities():
         client.login()
 
         today = datetime.now()
-        thirty_days_ago = today - timedelta(days=30)
-        from_date = thirty_days_ago.strftime("%Y-%m-%d")
+        lookback_days = GARMIN_LOOKBACK_DAYS
+        from_date_dt = today - timedelta(days=lookback_days)
+        from_date = from_date_dt.strftime("%Y-%m-%d")
         to_date = today.strftime("%Y-%m-%d")
 
-        print(f"Fetching activities from {from_date} to {to_date}")
+        print(f"Fetching activities from {from_date} to {to_date} (lookback_days={lookback_days})")
         raw_activities = client.get_activities_by_date(from_date, to_date)
 
         filtered_activities = filter_and_convert_activities(raw_activities)
@@ -534,7 +574,9 @@ def serve_react(path):
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=3005, debug=False, use_reloader=False)
+    app_host = os.getenv("FLASK_HOST", "0.0.0.0")
+    app_port = int(os.getenv("FLASK_PORT", "3005"))
+    app.run(host=app_host, port=app_port, debug=False, use_reloader=False)
 
 '''
 if __name__ == "__main__":

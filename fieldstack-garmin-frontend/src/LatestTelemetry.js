@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { apiUrl } from "./apiBase";
 
 function LatestTelemetry() {
   const [nodes, setNodes] = useState([]);
@@ -6,7 +7,7 @@ function LatestTelemetry() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://webzter30.ngrok.app/api/latest_telemetry"); // Update with your backend URL
+        const response = await fetch(apiUrl("/api/latest_telemetry"));
         const data = await response.json();
         setNodes(data.nodes || []);
       } catch (error) {

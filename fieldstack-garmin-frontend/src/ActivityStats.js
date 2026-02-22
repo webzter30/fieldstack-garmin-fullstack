@@ -137,7 +137,52 @@ export default ActivityStats;
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./ActivityStats.css";
+import { apiUrl } from "./apiBase";
 
+const createEmptyTotals = () => ({
+  runTime: 0,
+  runMiles: 0,
+  cycleTime: 0,
+  cycleMiles: 0,
+  cardioTime: 0,
+  cardioMiles: 0,
+  skiTime: 0,
+  skiMiles: 0,
+  walkTime: 0,
+  walkMiles: 0,
+});
+
+const getActivityGroup = (typeKey = "") => {
+  const key = String(typeKey).toLowerCase();
+  if (key === "trail_running" || key.includes("run")) return "run";
+  if (key === "cycling" || key.includes("cycl")) return "cycle";
+  if (key.includes("cardio") || key.includes("fitness")) return "cardio";
+  if (key.includes("walk") || key.includes("hike")) return "walk";
+  if (key.includes("ski")) return "ski";
+  return null;
+};
+
+const sumTotals = (items) => {
+  const result = createEmptyTotals();
+
+  items.forEach((activity) => {
+    const group = getActivityGroup(activity.activityType?.typeKey);
+    if (!group) return;
+
+    const [hours, minutes] = activity.duration
+      .split(" ")
+      .map((val) => parseInt(val.replace(/[^\d]/g, ""), 10));
+    const activityTimeInMinutes = hours * 60 + minutes;
+    const miles = Number(activity.distance) || 0;
+
+    result[`${group}Time`] += activityTimeInMinutes;
+    result[`${group}Miles`] += miles;
+  });
+
+  return result;
+};
+
+const formatMiles = (value) => (Number(value) || 0).toFixed(2);
 
 function ActivityStats() {
   const [activities, setActivities] = useState({
@@ -146,24 +191,14 @@ function ActivityStats() {
   });
 
   const [totals, setTotals] = useState({
-    month: {
-      runTime: 0,
-      runMiles: 0,
-      cycleTime: 0,
-      cycleMiles: 0,
-    },
-    last7Days: {
-      runTime: 0,
-      runMiles: 0,
-      cycleTime: 0,
-      cycleMiles: 0,
-    },
+    month: createEmptyTotals(),
+    last7Days: createEmptyTotals(),
   });
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get("https://webzter30.ngrok.app/garmin/activities");
+        const response = await axios.get(apiUrl("/garmin/activities"));
         const fetchedActivities = response.data.activities || [];
 
         // Get the current month and year
@@ -174,16 +209,6 @@ function ActivityStats() {
         const today = new Date();
         const last7DaysStartDate = new Date(today);
         last7DaysStartDate.setDate(today.getDate() - 6);
-
-        let monthRunTime = 0,
-          monthRunMiles = 0,
-          monthCycleTime = 0,
-          monthCycleMiles = 0;
-
-        let last7DaysRunTime = 0,
-          last7DaysRunMiles = 0,
-          last7DaysCycleTime = 0,
-          last7DaysCycleMiles = 0;
 
         // Filter for the current month
         const monthActivities = fetchedActivities.filter((activity) => {
@@ -200,51 +225,26 @@ function ActivityStats() {
           return activityDate >= last7DaysStartDate && activityDate <= today;
         });
 
-        // Calculate totals for the current month
-        monthActivities.forEach((activity) => {
-          const [hours, minutes] = activity.duration
-            .split(" ")
-            .map((val) => parseInt(val.replace(/[^\d]/g, ""), 10));
-          const activityTimeInMinutes = hours * 60 + minutes;
-
-          if (activity.activityType.typeKey === "trail_running") {
-            monthRunTime += activityTimeInMinutes;
-            monthRunMiles += activity.distance;
-          } else if (activity.activityType.typeKey === "cycling") {
-            monthCycleTime += activityTimeInMinutes;
-            monthCycleMiles += activity.distance;
-          }
-        });
-
-        // Calculate totals for the last 7 days
-        last7DaysActivities.forEach((activity) => {
-          const [hours, minutes] = activity.duration
-            .split(" ")
-            .map((val) => parseInt(val.replace(/[^\d]/g, ""), 10));
-          const activityTimeInMinutes = hours * 60 + minutes;
-
-          if (activity.activityType.typeKey === "trail_running") {
-            last7DaysRunTime += activityTimeInMinutes;
-            last7DaysRunMiles += activity.distance;
-          } else if (activity.activityType.typeKey === "cycling") {
-            last7DaysCycleTime += activityTimeInMinutes;
-            last7DaysCycleMiles += activity.distance;
-          }
-        });
+        const monthTotals = sumTotals(monthActivities);
+        const last7DaysTotals = sumTotals(last7DaysActivities);
 
         // Update state with calculated totals
         setTotals({
           month: {
-            runTime: monthRunTime,
-            runMiles: monthRunMiles.toFixed(2),
-            cycleTime: monthCycleTime,
-            cycleMiles: monthCycleMiles.toFixed(2),
+            ...monthTotals,
+            runMiles: formatMiles(monthTotals.runMiles),
+            cycleMiles: formatMiles(monthTotals.cycleMiles),
+            cardioMiles: formatMiles(monthTotals.cardioMiles),
+            skiMiles: formatMiles(monthTotals.skiMiles),
+            walkMiles: formatMiles(monthTotals.walkMiles),
           },
           last7Days: {
-            runTime: last7DaysRunTime,
-            runMiles: last7DaysRunMiles.toFixed(2),
-            cycleTime: last7DaysCycleTime,
-            cycleMiles: last7DaysCycleMiles.toFixed(2),
+            ...last7DaysTotals,
+            runMiles: formatMiles(last7DaysTotals.runMiles),
+            cycleMiles: formatMiles(last7DaysTotals.cycleMiles),
+            cardioMiles: formatMiles(last7DaysTotals.cardioMiles),
+            skiMiles: formatMiles(last7DaysTotals.skiMiles),
+            walkMiles: formatMiles(last7DaysTotals.walkMiles),
           },
         });
 
@@ -276,6 +276,12 @@ function ActivityStats() {
         <div className="stat-item"><strong>Total Running Miles:</strong> {totals.month.runMiles} miles</div>
         <div className="stat-item"><strong>Total Cycling Time:</strong> {formatTime(totals.month.cycleTime)}</div>
         <div className="stat-item"><strong>Total Cycling Miles:</strong> {totals.month.cycleMiles} miles</div>
+        <div className="stat-item"><strong>Total Cardio Time:</strong> {formatTime(totals.month.cardioTime)}</div>
+        <div className="stat-item"><strong>Total Cardio Miles:</strong> {totals.month.cardioMiles} miles</div>
+        <div className="stat-item"><strong>Total Ski Time:</strong> {formatTime(totals.month.skiTime)}</div>
+        <div className="stat-item"><strong>Total Ski Miles:</strong> {totals.month.skiMiles} miles</div>
+        <div className="stat-item"><strong>Total Walk Time:</strong> {formatTime(totals.month.walkTime)}</div>
+        <div className="stat-item"><strong>Total Walk Miles:</strong> {totals.month.walkMiles} miles</div>
       </div>
     </div>
   
@@ -287,6 +293,12 @@ function ActivityStats() {
         <div className="stat-item"><strong>Total Running Miles:</strong> {totals.last7Days.runMiles} miles</div>
         <div className="stat-item"><strong>Total Cycling Time:</strong> {formatTime(totals.last7Days.cycleTime)}</div>
         <div className="stat-item"><strong>Total Cycling Miles:</strong> {totals.last7Days.cycleMiles} miles</div>
+        <div className="stat-item"><strong>Total Cardio Time:</strong> {formatTime(totals.last7Days.cardioTime)}</div>
+        <div className="stat-item"><strong>Total Cardio Miles:</strong> {totals.last7Days.cardioMiles} miles</div>
+        <div className="stat-item"><strong>Total Ski Time:</strong> {formatTime(totals.last7Days.skiTime)}</div>
+        <div className="stat-item"><strong>Total Ski Miles:</strong> {totals.last7Days.skiMiles} miles</div>
+        <div className="stat-item"><strong>Total Walk Time:</strong> {formatTime(totals.last7Days.walkTime)}</div>
+        <div className="stat-item"><strong>Total Walk Miles:</strong> {totals.last7Days.walkMiles} miles</div>
       </div>
     </div>
   

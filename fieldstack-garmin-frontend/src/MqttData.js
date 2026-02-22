@@ -4,6 +4,9 @@
 /*
 
 import React, { useEffect, useState } from "react";
+import { apiUrl } from "./apiBase";
+import { apiUrl } from "./apiBase";
+import { apiUrl } from "./apiBase";
 
 function MqttData() {
   const [mqttData, setMqttData] = useState([]);
@@ -69,13 +72,14 @@ export default MqttData;
 */
 
 import React, { useEffect, useState } from "react";
+import { apiUrl } from "./apiBase";
 
 function MqttData() {
   const [mqttData, setMqttData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const eventSource = new EventSource("https://webzter30.ngrok.app/mqtt/stream");
+    const eventSource = new EventSource(apiUrl("/mqtt/stream"));
 
     eventSource.onmessage = (event) => {
       try {

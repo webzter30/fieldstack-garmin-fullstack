@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import { apiUrl } from "./apiBase";
 
 // Node-specific colors
 const nodeColors = {
@@ -26,7 +27,7 @@ function TelemetryMap() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch("https://webzter30.ngrok.app/api/latest_telemetry");
+        const response = await fetch(apiUrl("/api/latest_telemetry"));
         const data = await response.json();
 
         // Filter out nodes with "N/A" GPS values

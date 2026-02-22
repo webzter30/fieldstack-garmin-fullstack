@@ -27,7 +27,8 @@ LOCAL_TZ = pytz.timezone("America/Los_Angeles")
 active_loggers = {}
 
 # 🔹 MQTT Broker Config
-MQTT_BROKER = "192.168.0.135"
+MQTT_BROKER = os.getenv("MQTT_BROKER_HOST", "pi4homemosquitto.tail661e3d.ts.net")
+MQTT_PORT = int(os.getenv("MQTT_BROKER_PORT", "1883"))
 MQTT_TOPIC = "msh//2/json/GpsChannel/#"
 
 # 🔹 Connect to Meshtastic Serial Interface
@@ -222,8 +223,8 @@ def start_mqtt():
     client.on_message = on_message
 
     try:
-        print(f"🚀 Connecting to MQTT broker at {MQTT_BROKER}...")
-        client.connect(MQTT_BROKER, 1883, 60)
+        print(f"🚀 Connecting to MQTT broker at {MQTT_BROKER}:{MQTT_PORT}...")
+        client.connect(MQTT_BROKER, MQTT_PORT, 60)
         client.loop_forever()
     except Exception as e:
         print(f"⚠️ MQTT Connection Error: {e}")

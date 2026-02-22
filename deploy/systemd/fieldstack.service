@@ -1,0 +1,19 @@
+[Unit]
+Description=FieldStack Flask + React service
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=webzter30
+Group=webzter30
+WorkingDirectory=/home/webzter30/Projects/flask_react_project/flask-backend
+EnvironmentFile=-/home/webzter30/Projects/flask_react_project/flask-backend/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/webzter30/Projects/flask_react_project/flask-backend/venv/bin/python /home/webzter30/Projects/flask_react_project/flask-backend/app.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

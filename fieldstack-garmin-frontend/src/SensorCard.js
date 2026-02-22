@@ -10,6 +10,7 @@ import {
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import './SensorCard.css';
+import { apiUrl } from './apiBase';
 // Register necessary components for Chart.js
 ChartJS.register(LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend);
 
@@ -19,7 +20,7 @@ function SensorCard({ title, nodeId, childId }) {
     const [labels, setLabels] = useState([]);
   
     useEffect(() => {
-      const eventSource = new EventSource('https://webzter30.ngrok.app/mqtt/stream'); // Use your ngrok URL here
+      const eventSource = new EventSource(apiUrl('/mqtt/stream'));
   
       eventSource.onmessage = (event) => {
         const parsedData = JSON.parse(event.data);
