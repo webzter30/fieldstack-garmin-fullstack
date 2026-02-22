@@ -11,3 +11,6 @@ flask-backend/build/
 *.csv
 *.geojson
 *.bak
+flask-backend/cache.json
+flask-backend/mqtt_cache.json
+flask-backend/taco_telemetry_data.csv
