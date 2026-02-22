@@ -185,6 +185,8 @@ const sumTotals = (items) => {
 const formatMiles = (value) => (Number(value) || 0).toFixed(2);
 
 function ActivityStats() {
+  const [showAllMonth, setShowAllMonth] = useState(false);
+  const [showAllWeek, setShowAllWeek] = useState(false);
   const [activities, setActivities] = useState({
     monthActivities: [],
     last7DaysActivities: [],
@@ -309,20 +311,30 @@ function ActivityStats() {
         <>
           <h4>Current Month Activities</h4>
           <ul className="activity-list">
-            {activities.monthActivities.map((activity) => (
+            {(showAllMonth ? activities.monthActivities : activities.monthActivities.slice(0, 8)).map((activity) => (
               <li key={activity.activityId}>
                 <strong>{activity.activityName}</strong>: {activity.distance} miles, Time: {activity.duration}
               </li>
             ))}
           </ul>
+          {activities.monthActivities.length > 8 && (
+            <button type="button" onClick={() => setShowAllMonth((prev) => !prev)}>
+              {showAllMonth ? "Show Less" : "Show More"}
+            </button>
+          )}
           <h4>Last 7 Days Activities</h4>
           <ul className="activity-list">
-            {activities.last7DaysActivities.map((activity) => (
+            {(showAllWeek ? activities.last7DaysActivities : activities.last7DaysActivities.slice(0, 8)).map((activity) => (
               <li key={activity.activityId}>
                 <strong>{activity.activityName}</strong>: {activity.distance} miles, Time: {activity.duration}
               </li>
             ))}
           </ul>
+          {activities.last7DaysActivities.length > 8 && (
+            <button type="button" onClick={() => setShowAllWeek((prev) => !prev)}>
+              {showAllWeek ? "Show Less" : "Show More"}
+            </button>
+          )}
         </>
       ) : (
         <p style={{ textAlign: "center" }}>No activities found</p>

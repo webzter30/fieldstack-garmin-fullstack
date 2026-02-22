@@ -2,7 +2,7 @@
 ''''
 from flask import Flask, jsonify
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder=None)
 
 @app.route("/test", methods=["GET"])
 def test():
@@ -288,7 +288,7 @@ if __name__ == "__main__":
 ## faze two 2/22/25 with meshtastic telemetry and gps nodes. 
 
 # cached file - to keep the cache persistent across devices. 
-from flask import Flask, jsonify, request, send_from_directory, stream_with_context, Response
+from flask import Flask, jsonify, request, send_from_directory, stream_with_context, Response, send_file
 from flask_cors import CORS
 import pandas as pd
 import json
@@ -339,6 +339,7 @@ else:
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 NODE_LOGGER_SCRIPT = os.path.join(BASE_DIR, "node_logger.py")
 PYTHON_BIN = os.getenv("PYTHON_BIN", sys.executable)
+FRONTEND_BUILD_DIR = os.path.join(BASE_DIR, "build")
 
 # Start Node Logger in the background when Flask starts
 subprocess.Popen([PYTHON_BIN, NODE_LOGGER_SCRIPT], cwd=BASE_DIR)
@@ -349,7 +350,7 @@ subprocess.Popen([PYTHON_BIN, NODE_LOGGER_SCRIPT], cwd=BASE_DIR)
 from mqtt_handler import init_mqtt, mqtt_data  # Your existing MQTT handler
 #from mqtt_taco_gps_logger import run_mqtt_in_thread  # Import the new MQTT logger
 
-app = Flask(__name__, static_folder="build", static_url_path="")
+app = Flask(__name__, static_folder=None)
 
 
 
@@ -485,15 +486,41 @@ def filter_and_convert_activities(activities):
 
     return filtered_activities
 
+def filter_activities_by_recent_days(activities, days):
+    if not days or days <= 0:
+        return activities
+
+    cutoff = datetime.now() - timedelta(days=days)
+    filtered = []
+    for activity in activities:
+        start_time = activity.get("startTimeLocal")
+        if not start_time:
+            continue
+        try:
+            activity_dt = datetime.strptime(start_time, "%Y-%m-%d %H:%M:%S")
+        except ValueError:
+            continue
+        if activity_dt >= cutoff:
+            filtered.append(activity)
+    return filtered
+
 @app.route("/garmin/activities", methods=["GET"])
 def get_garmin_activities():
     """Fetch Garmin activities with caching."""
     refresh_param = (request.args.get("refresh", "") or "").strip().lower()
     force_refresh = refresh_param in {"1", "true", "yes", "y"}
+    days_param = request.args.get("days")
+    requested_days = None
+    if days_param:
+        try:
+            requested_days = int(days_param)
+        except ValueError:
+            requested_days = None
 
     if not force_refresh and time.time() - cache["last_updated"] < CACHE_DURATION:
         print("Returning cached Garmin data.")
-        return jsonify({"activities": cache["data"]})
+        activities = filter_activities_by_recent_days(cache["data"] or [], requested_days)
+        return jsonify({"activities": activities})
 
     try:
         client = Garmin(GARMIN_USERNAME, GARMIN_PASSWORD)
@@ -513,7 +540,8 @@ def get_garmin_activities():
         cache["last_updated"] = time.time()
         save_cache_to_file()
 
-        return jsonify({"activities": filtered_activities})
+        activities = filter_activities_by_recent_days(filtered_activities, requested_days)
+        return jsonify({"activities": activities})
 
     except GarminConnectAuthenticationError:
         return jsonify({"error": "Failed to authenticate with Garmin Connect"}), 401
@@ -564,13 +592,22 @@ def get_latest_telemetry():
         return jsonify({"error": str(e)}), 500
     
 
+@app.route("/static/<path:filename>")
+def serve_static_assets(filename):
+    full_path = os.path.join(FRONTEND_BUILD_DIR, "static", filename)
+    if os.path.isfile(full_path):
+        return send_file(full_path)
+    return ("Not Found", 404)
+
 
 @app.route("/", defaults={"path": ""})
 @app.route("/<path:path>")
 def serve_react(path):
-    if path and path.startswith("static/"):
-        return send_from_directory(app.static_folder, path)
-    return send_from_directory(app.static_folder, "index.html")
+    if path:
+        target = os.path.join(FRONTEND_BUILD_DIR, path)
+        if os.path.isfile(target):
+            return send_file(target)
+    return send_file(os.path.join(FRONTEND_BUILD_DIR, "index.html"))
 
 
 if __name__ == "__main__":
