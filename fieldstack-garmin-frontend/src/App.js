@@ -14,6 +14,7 @@ import MqttData from './MqttData.js';
 import LatestTelemetry from './LatestTelemetry.js'; // ✅ Import the new component
 import TelemetryMap from "./TelemetryMap"; 
 import GoalsTracker from "./GoalsTracker";
+import DeviceStatus from "./DeviceStatus";
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
         <Route path="/latest-telemetry" element={<LatestTelemetry />} />  {/* ✅ Add this route */}
         <Route path="/telemetry-map" element={<TelemetryMap />} />
         <Route path="/goals" element={<GoalsTracker />} />
+        <Route path="/device-status" element={<DeviceStatus />} />
       </Routes>
       
       
@@ -41,4 +43,3 @@ function App() {
 }
 
 export default App;
-

@@ -20,6 +20,7 @@ function Header(){
                     <li><Link to="/latest-telemetry"> NODES </Link></li>
                     <li><Link to="/telemetry-map"> NODE_MAP </Link></li>
                     <li><Link to="/goals"> GOALS </Link></li>
+                    <li><Link to="/device-status"> DEVICES </Link></li>
                     
                     <li><a href ="#"> ABOUT </a></li>
 
