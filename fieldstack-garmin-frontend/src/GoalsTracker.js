@@ -62,6 +62,8 @@ const sumMetrics = (items) => {
 
 function GoalsTracker() {
   const [allActivities, setAllActivities] = useState([]);
+  const [referenceDate, setReferenceDate] = useState(new Date());
+  const [dataNotice, setDataNotice] = useState("");
   const [period, setPeriod] = useState("week");
   const [goals, setGoals] = useState(defaultGoals);
 
@@ -84,7 +86,21 @@ function GoalsTracker() {
     const fetchData = async () => {
       try {
         const response = await axios.get(apiUrl("/garmin/activities?days=45"));
-        setAllActivities(response.data.activities || []);
+        const fetchedActivities = response.data.activities || [];
+        const activityDates = fetchedActivities
+          .map((activity) => new Date(activity.startTimeLocal))
+          .filter((date) => !Number.isNaN(date.getTime()))
+          .sort((a, b) => b - a);
+        const nextReferenceDate =
+          response.data.stale && activityDates.length > 0 ? activityDates[0] : new Date();
+
+        setReferenceDate(nextReferenceDate);
+        setDataNotice(
+          response.data.stale && activityDates.length > 0
+            ? `Garmin refresh is rate-limited. Showing cached goals through ${nextReferenceDate.toLocaleDateString()}.`
+            : ""
+        );
+        setAllActivities(fetchedActivities);
       } catch (error) {
         console.error("Error fetching Garmin activities:", error);
       }
@@ -93,7 +109,7 @@ function GoalsTracker() {
   }, []);
 
   const metrics = useMemo(() => {
-    const now = new Date();
+    const now = referenceDate;
     const weekStart = new Date(now);
     weekStart.setDate(now.getDate() - 6);
 
@@ -113,7 +129,7 @@ function GoalsTracker() {
       week: sumMetrics(last7DaysActivities),
       month: sumMetrics(currentMonthActivities),
     };
-  }, [allActivities]);
+  }, [allActivities, referenceDate]);
 
   const activeActual = metrics[period];
   const activeGoal = goals[period];
@@ -163,6 +179,7 @@ function GoalsTracker() {
   return (
     <div style={{ maxWidth: "960px", margin: "0 auto", padding: "16px" }}>
       <h2 style={{ textAlign: "center" }}>Motivation Goals</h2>
+      {dataNotice && <p style={{ textAlign: "center" }}>{dataNotice}</p>}
 
       <div style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
         <button type="button" onClick={() => setPeriod("week")}>Weekly</button>

@@ -187,6 +187,7 @@ const formatMiles = (value) => (Number(value) || 0).toFixed(2);
 function ActivityStats() {
   const [showAllMonth, setShowAllMonth] = useState(false);
   const [showAllWeek, setShowAllWeek] = useState(false);
+  const [dataNotice, setDataNotice] = useState("");
   const [activities, setActivities] = useState({
     monthActivities: [],
     last7DaysActivities: [],
@@ -202,13 +203,27 @@ function ActivityStats() {
       try {
         const response = await axios.get(apiUrl("/garmin/activities"));
         const fetchedActivities = response.data.activities || [];
+        const activityDates = fetchedActivities
+          .map((activity) => new Date(activity.startTimeLocal))
+          .filter((date) => !Number.isNaN(date.getTime()))
+          .sort((a, b) => b - a);
+        const referenceDate =
+          response.data.stale && activityDates.length > 0 ? activityDates[0] : new Date();
 
-        // Get the current month and year
-        const currentMonth = new Date().getMonth(); // 0-based (January = 0)
-        const currentYear = new Date().getFullYear();
+        if (response.data.stale && activityDates.length > 0) {
+          setDataNotice(
+            `Garmin refresh is rate-limited. Showing cached stats through ${referenceDate.toLocaleDateString()}.`
+          );
+        } else {
+          setDataNotice("");
+        }
+
+        // Use the newest cached activity as the reference date when Garmin is rate-limited.
+        const currentMonth = referenceDate.getMonth(); // 0-based (January = 0)
+        const currentYear = referenceDate.getFullYear();
 
         // Get the last 7 days range
-        const today = new Date();
+        const today = referenceDate;
         const last7DaysStartDate = new Date(today);
         last7DaysStartDate.setDate(today.getDate() - 6);
 
@@ -269,10 +284,11 @@ function ActivityStats() {
   return (
     <div className="activity-stats-container">
     <h2 style={{ textAlign: "center" }}>Garmin Activity Stats</h2>
+    {dataNotice && <p style={{ textAlign: "center" }}>{dataNotice}</p>}
   
     {/* Present Month Stats */}
     <div className="activity-section">
-      <h3>Current Month Stats</h3>
+      <h3>{dataNotice ? "Cached Month Stats" : "Current Month Stats"}</h3>
       <div className="stats">
         <div className="stat-item"><strong>Total Running Time:</strong> {formatTime(totals.month.runTime)}</div>
         <div className="stat-item"><strong>Total Running Miles:</strong> {totals.month.runMiles} miles</div>
@@ -289,7 +305,7 @@ function ActivityStats() {
   
     {/* Last 7 Days Stats */}
     <div className="activity-section">
-      <h3>Last 7 Days Stats</h3>
+      <h3>{dataNotice ? "Cached Last 7 Days Stats" : "Last 7 Days Stats"}</h3>
       <div className="stats">
         <div className="stat-item"><strong>Total Running Time:</strong> {formatTime(totals.last7Days.runTime)}</div>
         <div className="stat-item"><strong>Total Running Miles:</strong> {totals.last7Days.runMiles} miles</div>
@@ -309,7 +325,7 @@ function ActivityStats() {
       <h3>Activity Details</h3>
       {activities.monthActivities.length > 0 || activities.last7DaysActivities.length > 0 ? (
         <>
-          <h4>Current Month Activities</h4>
+          <h4>{dataNotice ? "Cached Month Activities" : "Current Month Activities"}</h4>
           <ul className="activity-list">
             {(showAllMonth ? activities.monthActivities : activities.monthActivities.slice(0, 8)).map((activity) => (
               <li key={activity.activityId}>
@@ -322,7 +338,7 @@ function ActivityStats() {
               {showAllMonth ? "Show Less" : "Show More"}
             </button>
           )}
-          <h4>Last 7 Days Activities</h4>
+          <h4>{dataNotice ? "Cached Last 7 Days Activities" : "Last 7 Days Activities"}</h4>
           <ul className="activity-list">
             {(showAllWeek ? activities.last7DaysActivities : activities.last7DaysActivities.slice(0, 8)).map((activity) => (
               <li key={activity.activityId}>

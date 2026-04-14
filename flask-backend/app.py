@@ -392,9 +392,10 @@ GARMIN_USERNAME = "webzter30@yahoo.com"
 GARMIN_PASSWORD = "Thirty+one=32"
 
 # Cache configuration
-CACHE_DURATION = 30 * 60  # Cache duration in seconds (30 minutes)
+CACHE_DURATION = int(os.getenv("GARMIN_CACHE_DURATION_SECONDS", str(6 * 60 * 60)))  # Default: 6 hours
 CACHE_FILE = "cache.json"  # File to store cache data
 GARMIN_LOOKBACK_DAYS = int(os.getenv("GARMIN_LOOKBACK_DAYS", "180"))
+GARMIN_FAILURE_RETRY_SECONDS = int(os.getenv("GARMIN_FAILURE_RETRY_SECONDS", str(60 * 60)))
 
 
 
@@ -412,6 +413,7 @@ def save_cache_to_file():
 
 
 cache = load_cache_from_file()
+last_garmin_failure = 0
 
 # MQTT Configuration
 MQTT_BROKER_HOST = os.getenv("MQTT_BROKER_HOST", "pi4homemosquitto.tail661e3d.ts.net")
@@ -504,9 +506,23 @@ def filter_activities_by_recent_days(activities, days):
             filtered.append(activity)
     return filtered
 
+
+def garmin_cached_response(requested_days, stale=False, warning=None):
+    activities = filter_activities_by_recent_days(cache.get("data") or [], requested_days)
+    payload = {
+        "activities": activities,
+        "stale": stale,
+        "cache_last_updated": cache.get("last_updated", 0),
+    }
+    if warning:
+        payload["warning"] = warning
+    return jsonify(payload)
+
+
 @app.route("/garmin/activities", methods=["GET"])
 def get_garmin_activities():
     """Fetch Garmin activities with caching."""
+    global last_garmin_failure
     refresh_param = (request.args.get("refresh", "") or "").strip().lower()
     force_refresh = refresh_param in {"1", "true", "yes", "y"}
     days_param = request.args.get("days")
@@ -519,8 +535,18 @@ def get_garmin_activities():
 
     if not force_refresh and time.time() - cache["last_updated"] < CACHE_DURATION:
         print("Returning cached Garmin data.")
-        activities = filter_activities_by_recent_days(cache["data"] or [], requested_days)
-        return jsonify({"activities": activities})
+        return garmin_cached_response(requested_days)
+
+    if (
+        not force_refresh
+        and cache.get("data")
+        and time.time() - last_garmin_failure < GARMIN_FAILURE_RETRY_SECONDS
+    ):
+        return garmin_cached_response(
+            requested_days,
+            stale=True,
+            warning="Garmin refresh recently failed; returning cached activity data.",
+        )
 
     try:
         client = Garmin(GARMIN_USERNAME, GARMIN_PASSWORD)
@@ -538,18 +564,47 @@ def get_garmin_activities():
         filtered_activities = filter_and_convert_activities(raw_activities)
         cache["data"] = filtered_activities
         cache["last_updated"] = time.time()
+        last_garmin_failure = 0
         save_cache_to_file()
 
         activities = filter_activities_by_recent_days(filtered_activities, requested_days)
-        return jsonify({"activities": activities})
+        return jsonify({"activities": activities, "stale": False, "cache_last_updated": cache["last_updated"]})
 
     except GarminConnectAuthenticationError:
+        last_garmin_failure = time.time()
+        if cache.get("data"):
+            return garmin_cached_response(
+                requested_days,
+                stale=True,
+                warning="Garmin authentication failed; returning cached activity data.",
+            )
         return jsonify({"error": "Failed to authenticate with Garmin Connect"}), 401
     except GarminConnectTooManyRequestsError:
+        last_garmin_failure = time.time()
+        if cache.get("data"):
+            return garmin_cached_response(
+                requested_days,
+                stale=True,
+                warning="Garmin rate limit hit; returning cached activity data.",
+            )
         return jsonify({"error": "Too many requests to Garmin Connect API"}), 429
     except GarminConnectConnectionError:
+        last_garmin_failure = time.time()
+        if cache.get("data"):
+            return garmin_cached_response(
+                requested_days,
+                stale=True,
+                warning="Garmin connection failed; returning cached activity data.",
+            )
         return jsonify({"error": "Connection error with Garmin Connect API"}), 500
     except Exception as e:
+        last_garmin_failure = time.time()
+        if cache.get("data"):
+            return garmin_cached_response(
+                requested_days,
+                stale=True,
+                warning=f"Garmin refresh failed: {e}; returning cached activity data.",
+            )
         return jsonify({"error": str(e)}), 500
 
 @app.route("/mqtt/data", methods=["GET"])
