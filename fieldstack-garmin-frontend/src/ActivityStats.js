@@ -203,6 +203,7 @@ function ActivityStats() {
       try {
         const response = await axios.get(apiUrl("/garmin/activities"));
         const fetchedActivities = response.data.activities || [];
+        const staleWarning = response.data.warning || "Garmin data is stale.";
         const activityDates = fetchedActivities
           .map((activity) => new Date(activity.startTimeLocal))
           .filter((date) => !Number.isNaN(date.getTime()))
@@ -210,10 +211,12 @@ function ActivityStats() {
         const referenceDate =
           response.data.stale && activityDates.length > 0 ? activityDates[0] : new Date();
 
-        if (response.data.stale && activityDates.length > 0) {
-          setDataNotice(
-            `Garmin refresh is rate-limited. Showing cached stats through ${referenceDate.toLocaleDateString()}.`
-          );
+        if (response.data.stale) {
+          const throughDate =
+            activityDates.length > 0
+              ? ` Cached through ${referenceDate.toLocaleDateString()}.`
+              : "";
+          setDataNotice(`${staleWarning}${throughDate}`);
         } else {
           setDataNotice("");
         }

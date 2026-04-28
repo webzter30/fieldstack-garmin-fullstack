@@ -87,6 +87,7 @@ function GoalsTracker() {
       try {
         const response = await axios.get(apiUrl("/garmin/activities?days=45"));
         const fetchedActivities = response.data.activities || [];
+        const staleWarning = response.data.warning || "Garmin data is stale.";
         const activityDates = fetchedActivities
           .map((activity) => new Date(activity.startTimeLocal))
           .filter((date) => !Number.isNaN(date.getTime()))
@@ -95,11 +96,15 @@ function GoalsTracker() {
           response.data.stale && activityDates.length > 0 ? activityDates[0] : new Date();
 
         setReferenceDate(nextReferenceDate);
-        setDataNotice(
-          response.data.stale && activityDates.length > 0
-            ? `Garmin refresh is rate-limited. Showing cached goals through ${nextReferenceDate.toLocaleDateString()}.`
-            : ""
-        );
+        if (response.data.stale) {
+          const throughDate =
+            activityDates.length > 0
+              ? ` Cached through ${nextReferenceDate.toLocaleDateString()}.`
+              : "";
+          setDataNotice(`${staleWarning}${throughDate}`);
+        } else {
+          setDataNotice("");
+        }
         setAllActivities(fetchedActivities);
       } catch (error) {
         console.error("Error fetching Garmin activities:", error);
